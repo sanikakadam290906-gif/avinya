@@ -27,18 +27,18 @@ export function renderSimulationPage() {
           </div>
 
           <!-- Time Progression Controls -->
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <button id="sim-autorun-btn" class="btn ${autoRunActive ? 'btn-danger' : 'btn-primary'} btn-lg" style="gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <button id="sim-autorun-btn" class="btn ${autoRunActive ? 'btn-danger' : 'btn-primary'} btn-lg" style="gap: 10px; flex: 1 1 auto;">
               ${getIcon(autoRunActive ? 'Pause' : 'Play')}
               <span>${autoRunActive ? 'Pause Auto-Run' : 'Start Auto-Run'}</span>
             </button>
 
-            <button id="sim-step-hour-btn" class="btn btn-secondary btn-lg">
+            <button id="sim-step-hour-btn" class="btn btn-secondary btn-lg" style="flex: 1 1 auto;">
               ${getIcon('Clock')}
               <span>+1 Hour</span>
             </button>
 
-            <button id="sim-toggle-rain-btn" class="btn ${state.rainState ? 'btn-primary' : 'btn-secondary'} btn-lg" style="${state.rainState ? 'background: #0284C7; border-color: #0284C7;' : ''}">
+            <button id="sim-toggle-rain-btn" class="btn ${state.rainState ? 'btn-primary' : 'btn-secondary'} btn-lg" style="flex: 1 1 auto; ${state.rainState ? 'background: #0284C7; border-color: #0284C7;' : ''}">
               ${getIcon('CloudRain')}
               <span>${state.rainState ? 'Stop Rain' : 'Trigger Rain'}</span>
             </button>
@@ -50,7 +50,7 @@ export function renderSimulationPage() {
       <section style="margin-bottom: 28px;">
         <div class="decision-callout-card" style="box-shadow: var(--shadow-md); border-width: 2px;">
           <div class="decision-top-meta">
-            <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
               <span class="live-indicator-dot" style="background-color: var(--color-forest);"></span>
               <span style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--color-dark-forest);">
                 Live System Explanation Box
@@ -59,7 +59,7 @@ export function renderSimulationPage() {
             <span class="status-badge optimal">Real-Time Causality</span>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px;">
+          <div class="live-exp-grid">
             <div style="background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 14px;">
               <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #92400E; margin-bottom: 4px;">
                 1. What Happened? (Trigger)
@@ -176,7 +176,7 @@ export function renderSimulationPage() {
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+        <div class="sliders-grid">
           <!-- Temp Slider -->
           <div>
             <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px;">

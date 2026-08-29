@@ -28,7 +28,7 @@ export function renderEnvironmentPage() {
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+        <div class="grid-3-col-responsive">
           <!-- Temperature Large Card -->
           <div class="card-panel" style="padding: 24px;">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
@@ -149,7 +149,7 @@ export function renderEnvironmentPage() {
       </section>
 
       <!-- Section 2: Actuator & Weather Operational State (PRD Page 9) -->
-      <section style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px;">
+      <section class="grid-2-col-responsive" style="margin-bottom: 28px;">
         
         <!-- Actuator State -->
         <div class="card-panel">
@@ -232,7 +232,7 @@ export function renderEnvironmentPage() {
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;">
+        <div class="grid-3-col-responsive">
           <!-- Rule 1 -->
           <div style="background-color: #FAFBF8; border: 1.5px solid var(--color-border-subtle); border-radius: var(--radius-sm); padding: 18px;">
             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">

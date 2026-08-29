@@ -9,7 +9,7 @@ export function renderHeader(pageTitle, pageSubtitle) {
 
   return `
     <header class="app-top-header">
-      <div style="display: flex; align-items: center; gap: 14px;">
+      <div style="display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 auto;">
         <button id="mobile-sidebar-toggle" class="mobile-menu-btn" aria-label="Toggle navigation">
           ${getIcon('Menu')}
         </button>

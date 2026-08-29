@@ -57,11 +57,11 @@ export function renderAnalyticsPage() {
         </div>
 
         <!-- Time Range Filters -->
-        <div style="display: flex; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 3px;" id="analytics-filter-bar">
-          <button class="btn btn-sm ${activeFilter === '6h' ? 'btn-primary' : 'btn-secondary'}" data-filter="6h" style="border: none; border-radius: 4px;">6 Hours</button>
-          <button class="btn btn-sm ${activeFilter === '12h' ? 'btn-primary' : 'btn-secondary'}" data-filter="12h" style="border: none; border-radius: 4px;">12 Hours</button>
-          <button class="btn btn-sm ${activeFilter === '24h' ? 'btn-primary' : 'btn-secondary'}" data-filter="24h" style="border: none; border-radius: 4px;">24 Hours</button>
-          <button class="btn btn-sm ${activeFilter === '7d' ? 'btn-primary' : 'btn-secondary'}" data-filter="7d" style="border: none; border-radius: 4px;">Multi-Day</button>
+        <div style="display: flex; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 3px; flex-wrap: wrap; gap: 2px;" id="analytics-filter-bar">
+          <button class="btn btn-sm ${activeFilter === '6h' ? 'btn-primary' : 'btn-secondary'}" data-filter="6h" style="border: none; border-radius: 4px; flex: 1 1 auto;">6 Hours</button>
+          <button class="btn btn-sm ${activeFilter === '12h' ? 'btn-primary' : 'btn-secondary'}" data-filter="12h" style="border: none; border-radius: 4px; flex: 1 1 auto;">12 Hours</button>
+          <button class="btn btn-sm ${activeFilter === '24h' ? 'btn-primary' : 'btn-secondary'}" data-filter="24h" style="border: none; border-radius: 4px; flex: 1 1 auto;">24 Hours</button>
+          <button class="btn btn-sm ${activeFilter === '7d' ? 'btn-primary' : 'btn-secondary'}" data-filter="7d" style="border: none; border-radius: 4px; flex: 1 1 auto;">Multi-Day</button>
         </div>
       </section>
 
@@ -77,7 +77,7 @@ export function renderAnalyticsPage() {
           </div>
 
           <!-- Chart Legend -->
-          <div style="display: flex; align-items: center; gap: 16px; font-size: 0.8rem; font-weight: 600;">
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 0.8rem; font-weight: 600; flex-wrap: wrap; margin-top: 6px;">
             <div style="display: flex; align-items: center; gap: 6px;">
               <span style="width: 12px; height: 12px; border-radius: 3px; background-color: #EF4444;"></span>
               <span>Temp (°C)</span>
@@ -94,7 +94,7 @@ export function renderAnalyticsPage() {
         </div>
 
         <!-- Render Custom Scalable SVG Line Chart -->
-        <div style="width: 100%; height: 320px; position: relative; margin: 16px 0;" id="analytics-chart-container">
+        <div style="width: 100%; height: clamp(220px, 35vw, 320px); position: relative; margin: 16px 0;" id="analytics-chart-container">
           ${renderSvgChart(displayData, stage)}
         </div>
       </section>
@@ -107,7 +107,7 @@ export function renderAnalyticsPage() {
           </h3>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 18px;">
+        <div class="kpi-grid-4" style="margin-bottom: 18px;">
           <div class="kpi-card">
             <div class="kpi-top-row">
               <span class="kpi-label">${getIcon('Thermometer')} Avg Temperature</span>
@@ -166,7 +166,7 @@ export function renderAnalyticsPage() {
         </div>
 
         <!-- Actuator Event Counters -->
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;">
+        <div class="grid-3-col-responsive">
           <div style="background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 16px; display: flex; align-items: center; gap: 14px;">
             <div class="kpi-icon-wrap">${getIcon('Droplets')}</div>
             <div>

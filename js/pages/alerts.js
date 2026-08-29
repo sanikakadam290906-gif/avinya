@@ -36,12 +36,12 @@ export function renderAlertsPage() {
 
     return `
       <div class="card-panel" style="border-left: 5px solid ${borderAccent}; margin-bottom: 16px; opacity: ${alert.resolved ? '0.75' : '1'};">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-          <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
             <span class="status-badge ${badgeClass}">${alert.severity}</span>
             <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--color-dark-forest);">${alert.title}</h3>
           </div>
-          <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
             <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-text-muted);">${alert.timestamp}</span>
             ${alert.resolved ? `
               <span class="status-badge optimal">${getIcon('CheckCircle', 'w-3 h-3')} Resolved</span>
@@ -58,7 +58,7 @@ export function renderAlertsPage() {
           ${alert.description}
         </p>
 
-        <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 12px; background: #FAFBF8; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--color-border-subtle); font-size: 0.82rem;">
+        <div class="alert-details-grid" style="background: #FAFBF8; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--color-border-subtle); font-size: 0.82rem;">
           <div>
             <span style="color: var(--color-text-muted); font-size: 0.72rem; text-transform: uppercase; font-weight: 700;">Related Parameter</span>
             <div style="font-family: var(--font-mono); font-weight: 600; color: var(--color-dark-forest); margin-top: 2px;">
@@ -93,16 +93,16 @@ export function renderAlertsPage() {
         </div>
 
         <!-- Alert Tabs (PRD Page 15) -->
-        <div style="display: flex; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 3px;" id="alerts-tab-bar">
-          <button class="btn btn-sm ${alertTab === 'active' ? 'btn-primary' : 'btn-secondary'}" data-tab="active" style="border: none; border-radius: 4px;">
+        <div style="display: flex; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 3px; flex-wrap: wrap; gap: 2px;" id="alerts-tab-bar">
+          <button class="btn btn-sm ${alertTab === 'active' ? 'btn-primary' : 'btn-secondary'}" data-tab="active" style="border: none; border-radius: 4px; flex: 1 1 auto;">
             <span>Active Alerts</span>
             <span style="font-family: var(--font-mono); font-size: 0.72rem; margin-left: 4px;">(${activeAlerts.length})</span>
           </button>
-          <button class="btn btn-sm ${alertTab === 'history' ? 'btn-primary' : 'btn-secondary'}" data-tab="history" style="border: none; border-radius: 4px;">
+          <button class="btn btn-sm ${alertTab === 'history' ? 'btn-primary' : 'btn-secondary'}" data-tab="history" style="border: none; border-radius: 4px; flex: 1 1 auto;">
             <span>Resolved History</span>
             <span style="font-family: var(--font-mono); font-size: 0.72rem; margin-left: 4px;">(${resolvedAlerts.length})</span>
           </button>
-          <button class="btn btn-sm ${alertTab === 'all' ? 'btn-primary' : 'btn-secondary'}" data-tab="all" style="border: none; border-radius: 4px;">
+          <button class="btn btn-sm ${alertTab === 'all' ? 'btn-primary' : 'btn-secondary'}" data-tab="all" style="border: none; border-radius: 4px; flex: 1 1 auto;">
             <span>All Alerts</span>
             <span style="font-family: var(--font-mono); font-size: 0.72rem; margin-left: 4px;">(${allAlerts.length})</span>
           </button>
@@ -110,7 +110,7 @@ export function renderAlertsPage() {
       </section>
 
       <!-- Alert Severity Guide -->
-      <section style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px;">
+      <section class="grid-3-col-responsive" style="margin-bottom: 24px;">
         <div style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: var(--radius-sm); padding: 12px 16px; display: flex; align-items: center; gap: 12px;">
           <span class="status-badge critical">Critical</span>
           <span style="font-size: 0.8rem; color: #991B1B;">Severe biological boundary breach (Frost/Heat Stress). Immediate automated actuator intervention.</span>

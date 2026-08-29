@@ -76,7 +76,7 @@ export function renderKnowledgeBasePage() {
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+        <div class="grid-3-col-responsive">
           ${kb.basics.sections.map(sec => `
             <div style="background: #FAFBF8; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); padding: 18px; display: flex; flex-direction: column;">
               <h3 style="font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; color: var(--color-dark-forest); margin-bottom: 8px;">
@@ -108,7 +108,7 @@ export function renderKnowledgeBasePage() {
           </div>
 
           <!-- Crop Tab Switcher -->
-          <div style="display: flex; gap: 8px;" id="kb-crop-tabs">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;" id="kb-crop-tabs">
             ${Object.values(CROPS).map(c => `
               <button class="btn btn-sm ${c.id === activeCropTab ? 'btn-primary' : 'btn-secondary'} kb-crop-btn" data-crop="${c.id}">
                 <span>${c.icon} ${c.name}</span>
@@ -117,7 +117,7 @@ export function renderKnowledgeBasePage() {
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1.2fr 2fr; gap: 20px;">
+        <div class="kb-agronomy-grid">
           <div style="background: var(--color-light-sage); border: 1px solid var(--color-soft-moss); border-radius: var(--radius-sm); padding: 20px;">
             <div style="font-size: 2.5rem; line-height: 1; margin-bottom: 8px;">${currentCrop.icon}</div>
             <h3 style="font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; color: var(--color-dark-forest);">${currentCrop.name}</h3>
@@ -128,7 +128,7 @@ export function renderKnowledgeBasePage() {
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="kb-stages-grid">
             ${Object.entries(currentCrop.stages).map(([k, s]) => `
               <div style="background: #FAFBF8; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); padding: 14px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
@@ -156,7 +156,7 @@ export function renderKnowledgeBasePage() {
           <p style="font-size: 0.82rem; color: var(--color-text-muted);">${kb.environmentalParameters.subtitle}</p>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;">
+        <div class="grid-2-col-responsive">
           ${paramsHtml}
         </div>
       </section>
@@ -173,7 +173,7 @@ export function renderKnowledgeBasePage() {
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;">
+        <div class="grid-3-col-responsive">
           ${kb.waterManagement.sections.map(sec => `
             <div style="background: #FAFBF8; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); padding: 18px;">
               <h3 style="font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; color: var(--color-dark-forest); margin-bottom: 8px;">

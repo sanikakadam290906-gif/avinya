@@ -57,7 +57,7 @@ export function renderCropIntelligencePage() {
     const isStageActive = stKey === state.growthStage;
     const stObj = crop.stages[stKey];
     return `
-      <button class="btn ${isStageActive ? 'btn-primary' : 'btn-secondary'} stage-select-btn" data-stage-id="${stKey}" style="flex: 1; padding: 12px 14px; text-align: left; display: flex; flex-direction: column; gap: 4px;">
+      <button class="btn ${isStageActive ? 'btn-primary' : 'btn-secondary'} stage-select-btn" data-stage-id="${stKey}" style="flex: 1 1 calc(25% - 12px); min-width: 140px; padding: 12px 14px; text-align: left; display: flex; flex-direction: column; gap: 4px;">
         <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
           <span style="font-weight: 700; font-size: 0.95rem;">${stObj.name}</span>
           <span style="font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.85;">${stObj.durationDays} Days</span>
@@ -80,7 +80,7 @@ export function renderCropIntelligencePage() {
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;" id="crop-selector-container">
+        <div class="crop-select-grid" id="crop-selector-container">
           ${cropSelectorHtml}
         </div>
       </section>
@@ -270,7 +270,7 @@ export function renderCropIntelligencePage() {
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+        <div class="grid-2-col-responsive">
           <div style="background-color: #FAFBF8; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); padding: 18px;">
             <div style="font-weight: 700; font-size: 0.95rem; color: var(--color-dark-forest); margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
               ${getIcon('Sprout')}

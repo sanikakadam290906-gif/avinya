@@ -21,7 +21,7 @@ export function renderSettingsPage() {
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div class="grid-2-col-responsive">
           <div>
             <label style="font-size: 0.85rem; font-weight: 700; color: var(--color-dark-forest); display: block; margin-bottom: 6px;">
               Active Crop Profile
@@ -58,7 +58,7 @@ export function renderSettingsPage() {
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div class="grid-2-col-responsive">
           <div>
             <label style="font-size: 0.85rem; font-weight: 700; color: var(--color-dark-forest); display: block; margin-bottom: 6px;">
               Auto-Run Progression Speed
@@ -74,7 +74,7 @@ export function renderSettingsPage() {
             <label style="font-size: 0.85rem; font-weight: 700; color: var(--color-dark-forest); display: block; margin-bottom: 6px;">
               Continuous Auto-Run State
             </label>
-            <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0;">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; flex-wrap: wrap;">
               <button id="settings-toggle-autorun" class="btn ${state.autoRun ? 'btn-danger' : 'btn-primary'} btn-sm">
                 ${getIcon(state.autoRun ? 'Pause' : 'Play')}
                 <span>${state.autoRun ? 'Pause Simulation Clock' : 'Engage Simulation Clock'}</span>
@@ -99,7 +99,7 @@ export function renderSettingsPage() {
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div class="grid-2-col-responsive">
           <div>
             <label style="font-size: 0.85rem; font-weight: 700; color: var(--color-dark-forest); display: block; margin-bottom: 6px;">
               Incident Alert Generation
@@ -137,7 +137,7 @@ export function renderSettingsPage() {
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;">
+        <div class="settings-actions-grid">
           <button id="btn-reset-simulation" class="btn btn-danger btn-sm" style="background: #FFFFFF;">
             ${getIcon('RotateCcw')}
             <span>Reset Simulation (Day 1)</span>

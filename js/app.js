@@ -148,15 +148,23 @@ class Application {
     const sidebar = document.getElementById('main-sidebar');
     const backdrop = document.getElementById('sidebar-backdrop');
 
+    const closeDrawer = () => {
+      if (sidebar) sidebar.classList.remove('mobile-open');
+      if (backdrop) backdrop.style.display = 'none';
+    };
+
     if (mobileToggle && sidebar && backdrop) {
       mobileToggle.addEventListener('click', () => {
         const isOpen = sidebar.classList.toggle('mobile-open');
         backdrop.style.display = isOpen ? 'block' : 'none';
       });
 
-      backdrop.addEventListener('click', () => {
-        sidebar.classList.remove('mobile-open');
-        backdrop.style.display = 'none';
+      backdrop.addEventListener('click', closeDrawer);
+
+      // Close drawer when any nav link is clicked on mobile
+      const navLinks = sidebar.querySelectorAll('.nav-link-item');
+      navLinks.forEach(link => {
+        link.addEventListener('click', closeDrawer);
       });
     }
   }

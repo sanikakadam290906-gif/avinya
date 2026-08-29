@@ -26,7 +26,7 @@ export function renderWaterManagementPage() {
   return `
     <div class="page-container">
       <!-- Top Overview Grid: Visual Tank + Water Sources Breakdown -->
-      <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px; margin-bottom: 28px;">
+      <div class="water-split-grid">
         
         <!-- Rainwater Tank Large Visualizer (PRD Page 10) -->
         <div class="card-panel" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
@@ -84,7 +84,7 @@ export function renderWaterManagementPage() {
           </div>
 
           <!-- Source Breakdown Cards -->
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px;">
+          <div class="grid-3-col-responsive" style="margin-bottom: 20px;">
             <div style="background: #F0F9FF; border: 1px solid #BAE6FD; border-radius: var(--radius-sm); padding: 14px;">
               <div style="font-size: 0.75rem; font-weight: 700; color: #0369A1; text-transform: uppercase;">Rainwater Used</div>
               <div style="font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: #0C4A6E; margin-top: 4px;">

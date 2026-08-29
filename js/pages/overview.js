@@ -121,7 +121,7 @@ export function renderOverviewPage() {
       </section>
 
       <!-- Middle Section: Crop Summary & System Actuators -->
-      <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; margin-bottom: 28px;">
+      <div class="overview-split-grid">
         
         <!-- Crop Summary Card (PRD Page 5) -->
         <div class="card-panel">
@@ -151,7 +151,7 @@ export function renderOverviewPage() {
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+          <div class="crop-stats-mini-grid">
             <div style="background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 12px; text-align: center;">
               <div style="font-size: 0.75rem; color: var(--color-text-muted); text-transform: uppercase; font-weight: 600;">Ideal Temp</div>
               <div style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 700; color: var(--color-dark-forest); margin-top: 4px;">
@@ -285,7 +285,7 @@ export function renderOverviewPage() {
           <span style="font-size: 0.8rem; color: var(--color-text-muted);">Navigate directly to dedicated modules</span>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+        <div class="grid-4-col-responsive">
           <a href="#/crop-intelligence" class="card-panel" style="text-decoration: none; padding: 18px; display: flex; align-items: center; gap: 14px; cursor: pointer;">
             <div class="kpi-icon-wrap">${getIcon('Sprout')}</div>
             <div>
@@ -322,3 +322,4 @@ export function renderOverviewPage() {
     </div>
   `;
 }
+
